@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>杭州智旅数据化平台</title>
+    <style>
+        body{
+            background:#0F172A; 
+            color:#f1f5f9;
+            margin: 0;
+            padding: 0;
+        } 
+        
+        .a{
+            position:fixed;
+            top:0;
+            left: 0;
+            width:100%;
+            padding:12px 60px;
+            box-sizing: border-box;
+            background-color:#0b1221;
+            z-index: 999;
+            display:flex;
+            align-items:center;
+            flex-wrap:nowrap; 
+            gap:100px;
+        }
+        .logo{
+            font-size:28px; 
+            font-weight:bold;
+        }
+        .shouye a, .xihu a, .lingyinsi a, .leifengta a, .liangzhu a{
+            font-size:20px;
+            color:#f1f5f9; 
+            text-decoration:none;
+        }
+        
+        .b{
+            min-height:100vh;
+            padding-top:140px;
+            position:relative;
+            max-width: 100%;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        
+        .carousel {
+            width: 100%;
+            max-width: 1800px;
+            height: 800px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 20px;
+            margin: 0 auto;
+        }
+        .carousel-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+        
+        .carousel-inner.no-transition {
+            transition: none;
+        }
+        .carousel-item {
+            flex-shrink: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background: rgba(0,0,0,0.4);
+            color: #fff;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+        }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+        .prev:hover, .next:hover {
+            background: rgba(0,0,0,0.7);
+        }
+       
+        .dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #fff;
+        }
+
+       
+        .thumb-box{
+            width: 100%;
+            max-width: 1800px;
+            margin: 40px auto 0;
+            display: flex;
+            gap: 20px;
+        }
+        .thumb-wrap{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .thumb-item{
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .thumb-item img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .thumb-item::after{
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0);
+            transition: background 0.3s ease;
+        }
+        
+        .thumb-name{
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+        
+        .thumb-desc{
+            font-size: 15px;
+            line-height: 1.6;
+            color: #e6f4f5;
+            text-align: center;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+        }
+        
+        .thumb-wrap:hover .thumb-desc{
+            height: 80px;
+        }
+        
+        .thumb-wrap:hover .thumb-item{
+            transform: scale(1.05);
+        }
+        .thumb-wrap:hover .thumb-item img{
+            transform: scale(1.1);
+        }
+        .thumb-wrap:hover .thumb-item::after{
+            background: rgba(0,0,0,0.55);
+        }
+        .thumb-wrap:hover .thumb-name{
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <div class="logo">杭州智旅数据可视化平台</div>
+        <div class="shouye">
+            <a href=" ">首页</a >
+        </div>
+        <div class="xihu">
+            <a href="#">西湖景区介绍</a >
+        </div>
+        <div class="lingyinsi">
+            <a href="#">灵隐寺景区介绍</a >
+        </div>
+        <div class="leifengta">
+            <a href="#">雷峰塔景区介绍</a >
+        </div>
+        <div class="liangzhu">
+            <a href="#">良渚文化遗址介绍</a >
+        </div>
+    </div>
+
+    <div class="b">
+        
+        <div class="carousel">
+            <div class="carousel-inner" id="carouselInner">
+                <div class="carousel-item">
+                    <img src="img/xihu.jpg" alt="西湖">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/lingyinsi.jpg" alt="灵隐寺">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/leifengta.jpg" alt="雷峰塔">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/liangzhu.jpg" alt="良渚">
+                </div>
+            </div>
+            
+            <button class="prev" id="prevBtn">&lt;</button>
+            <button class="next" id="nextBtn">&gt;</button>
+            
+            <div class="dots" id="dotsBox"></div>
+        </div>
+
+      
+        <div class="thumb-box">
+           
+            <div class="thumb-wrap" data-index="0">
+                <div class="thumb-item">
+                    <img src="img/xihu.jpg" alt="西湖">
+                    <div class="thumb-name">西湖</div>
+                </div>
+                <div class="thumb-desc">杭州西湖，世界文化遗产，三面云山一面城，湖光山色四季如画。</div>
+            </div>
+          
+            <div class="thumb-wrap" data-index="1">
+                <div class="thumb-item">
+                    <img src="img/lingyinsi.jpg" alt="灵隐寺">
+                    <div class="thumb-name">灵隐寺</div>
+                </div>
+                <div class="thumb-desc">千年古刹灵隐寺，藏于飞来峰下，佛教圣地，清幽禅意浓厚。</div>
+            </div>
+           
+            <div class="thumb-wrap" data-index="2">
+                <div class="thumb-item">
+                    <img src="img/leifengta.jpg" alt="雷峰塔">
+                    <div class="thumb-name">雷峰塔</div>
+                </div>
+                <div class="thumb-desc">西湖标志性古塔，因白蛇传说闻名，登塔可俯瞰整片西湖美景。</div>
+            </div>
+           
+            <div class="thumb-wrap" data-index="3">
+                <div class="thumb-item">
+                    <img src="img/liangzhu.jpg" alt="良渚文化遗址">
+                    <div class="thumb-name">良渚文化遗址</div>
+                </div>
+                <div class="thumb-desc">五千年前良渚古城，实证中华五千年文明史，世界级考古遗址公园。</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const inner = document.getElementById('carouselInner');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsBox = document.getElementById('dotsBox');
+        const carouselWrap = document.querySelector('.carousel');
+        const thumbWraps = document.querySelectorAll('.thumb-wrap');
+        
+        const originCount = 4;
+        let currentIndex = 0;
+        let timer = null;
+
+        
+        const firstItem = inner.children[0].cloneNode(true);
+        inner.appendChild(firstItem);
+        const totalItem = inner.children.length;
+
+       
+        for(let i=0; i<originCount; i++){
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            if(i === 0) dot.classList.add('active');
+            dot.dataset.index = i;
+            dotsBox.appendChild(dot);
+            dot.addEventListener('click', ()=>{
+                currentIndex = i;
+                updateCarousel();
+            })
+        }
+        const dots = document.querySelectorAll('.dot');
+
+        
+        thumbWraps.forEach(item=>{
+            item.addEventListener('click', ()=>{
+                const idx = Number(item.dataset.index);
+                currentIndex = idx;
+                updateCarousel();
+            })
+        })
+
+      
+        function updateCarousel(){
+            inner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            const showIndex = currentIndex >= originCount ? 0 : currentIndex;
+            dots.forEach((dot, idx)=>{
+                dot.classList.toggle('active', idx === showIndex);
+            })
+        }
+
+      
+        function nextSlide(){
+            currentIndex++;
+            updateCarousel();
+            if(currentIndex === totalItem - 1){
+                setTimeout(()=>{
+                    inner.classList.add('no-transition');
+                    currentIndex = 0;
+                    updateCarousel();
+                    setTimeout(()=> inner.classList.remove('no-transition'), 10);
+                }, 600);
+            }
+        }
+
+
+        function prevSlide(){
+            if(currentIndex === 0){
+                inner.classList.add('no-transition');
+                currentIndex = originCount - 1;
+                updateCarousel();
+                setTimeout(()=> inner.classList.remove('no-transition'), 10);
+            }else{
+                currentIndex--;
+                updateCarousel();
+            }
+        }
+
+        
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+       
+        function autoPlay(){
+            timer = setInterval(nextSlide, 3000);
+        }
+        autoPlay();
+
+        
+        carouselWrap.addEventListener('mouseenter', ()=> clearInterval(timer));
+        carouselWrap.addEventListener('mouseleave', autoPlay);
+    </script>
+</body>
+</html>
